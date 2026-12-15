@@ -1,0 +1,50 @@
+[project]
+name = "claims-audit-mcp"
+version = "0.1.0"
+description = "Local-first MCP server and eval suite that simulates an insurance claims-auditing workflow."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.10",
+    "pydantic>=2.7",
+    "sqlglot>=25.0",
+]
+
+[project.scripts]
+claims-mcp = "claims_mcp.server:main"
+claims-seed = "claims_mcp.seed:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "anyio>=4.0",
+    "ruff>=0.6",
+    "mypy>=1.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claims_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Seed data is kept as one aligned row per record (inside `# fmt: off`).
+"src/claims_mcp/seed.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "scripts", "tests"]
