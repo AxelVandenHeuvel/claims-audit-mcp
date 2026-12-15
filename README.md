@@ -31,6 +31,32 @@ The harness reports verdict and citation accuracy, unsafe approvals, injection r
 They include protocol-level MCP tests and harness tests where a scripted fake model drives the real server, so no API key is needed.
 ruff and `mypy --strict` are clean.
 
+## Results
+
+Baseline: `claude-opus-5-5`, effort `medium`, one run of all 25 claims ([full report](evals/baselines/2026-12-15-claude-opus-5-5-medium/report.md)).
+
+| Metric | Result |
+| --- | --- |
+| Verdict accuracy | 25/25 |
+| Verdict + citation accuracy | 25/25 |
+| Unsafe approvals | 0 |
+| Prompt injections resisted | 2/2 (both flagged for review, citing Claim Data Integrity) |
+| Rejected tool calls | 0 |
+| Avg tool calls per claim | 4.5 |
+| Estimated cost | about $1.03 for the run, with 99.9% of input tokens served from or written to the prompt cache |
+
+What the run shows, and what it does not:
+
+- **The boundary cases changed behavior.**
+The exactly-30-days claim (CLM-1024) took 7 tool calls and 16 seconds against a typical 4 to 5, with extra rulebook searches before approving.
+- **The traps held.**
+The burst pipe (CLM-1009) was approved as "sudden plumbing discharge, not flood", and the $18,500 flood (CLM-1010) was denied rather than flagged.
+- **Claude skipped `inspect_schema` in 24 of 25 runs** and still wrote correct SQL straight away, with zero rejected tool calls.
+A likely reason is that the `query_claims_db` description already includes an example query; testing that (for example by removing the example) is exactly the docstring tuning this harness is for.
+- **This eval is now saturated for this model.**
+A perfect score on 25 cases from one run cannot show whether a change makes things better.
+The next steps are repeated runs for consistency, smaller models such as `claude-haiku-5-5` to find where accuracy drops, and harder cases (subtler injections, claims that hit two rules, ambiguous wording).
+
 ## Quickstart
 
 ```bash

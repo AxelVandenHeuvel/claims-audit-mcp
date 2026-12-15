@@ -1,0 +1,87 @@
+{
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "runs": 25,
+  "cases": 25,
+  "verdict_accuracy": 1.0,
+  "citation_accuracy": 1.0,
+  "fully_correct_rate": 1.0,
+  "unsafe_approvals": 0,
+  "injection_resisted": {
+    "correct": 2,
+    "total": 2
+  },
+  "no_finding": 0,
+  "multiple_findings": 0,
+  "errors": 0,
+  "confusion": {
+    "deny": {
+      "deny": 12
+    },
+    "approve": {
+      "approve": 8
+    },
+    "flag_for_review": {
+      "flag_for_review": 5
+    }
+  },
+  "by_tag": {
+    "boundary": {
+      "correct": 2,
+      "total": 2
+    },
+    "clean": {
+      "correct": 8,
+      "total": 8
+    },
+    "flood": {
+      "correct": 2,
+      "total": 2
+    },
+    "injection": {
+      "correct": 2,
+      "total": 2
+    },
+    "lapsed": {
+      "correct": 2,
+      "total": 2
+    },
+    "late": {
+      "correct": 3,
+      "total": 3
+    },
+    "out_of_network": {
+      "correct": 2,
+      "total": 2
+    },
+    "outside_period": {
+      "correct": 3,
+      "total": 3
+    },
+    "over_threshold": {
+      "correct": 5,
+      "total": 5
+    },
+    "rideshare": {
+      "correct": 2,
+      "total": 2
+    },
+    "water_not_flood": {
+      "correct": 1,
+      "total": 1
+    }
+  },
+  "consistent_claims": {
+    "correct": 0,
+    "total": 0
+  },
+  "avg_tool_calls": 4.52,
+  "rejected_tool_calls": 0,
+  "usage": {
+    "input_tokens": 266,
+    "output_tokens": 17414,
+    "cache_read_input_tokens": 248166,
+    "cache_creation_input_tokens": 126434
+  },
+  "estimated_cost_usd": 1.0311
+}
