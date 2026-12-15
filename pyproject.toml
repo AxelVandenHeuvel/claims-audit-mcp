@@ -13,6 +13,7 @@ dependencies = [
 [project.scripts]
 claims-mcp = "claims_mcp.server:main"
 claims-seed = "claims_mcp.seed:main"
+claims-eval = "claims_eval.cli:main"
 
 [dependency-groups]
 dev = [
@@ -21,13 +22,20 @@ dev = [
     "ruff>=0.6",
     "mypy>=1.10",
 ]
+eval = [
+    "anthropic>=2.21.0",
+]
+
+[tool.uv]
+# `uv sync` installs the eval harness (anthropic SDK) too; the server itself never imports it.
+default-groups = ["dev", "eval"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/claims_mcp"]
+packages = ["src/claims_mcp", "src/claims_eval"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

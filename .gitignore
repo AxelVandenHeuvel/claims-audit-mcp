@@ -6,3 +6,4 @@ __pycache__/
 .ruff_cache/
 data/*.db
 data/*.db-journal
+evals/results/

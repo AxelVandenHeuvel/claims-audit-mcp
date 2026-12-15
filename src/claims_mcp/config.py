@@ -14,6 +14,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DB_PATH_ENV = "CLAIMS_DB_PATH"
 POLICY_DIR_ENV = "CLAIMS_POLICY_DIR"
+LOG_LEVEL_ENV = "CLAIMS_LOG_LEVEL"  # read once, when the server module is imported
 
 
 @dataclass(frozen=True)
